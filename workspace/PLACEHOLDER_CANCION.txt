@@ -1,0 +1,7 @@
+Este archivo es un marcador para la canción.
+
+Para usar tu propia música:
+1) Renombra tu archivo de audio a `cancion.mp3`.
+2) Sustituye este archivo por el `cancion.mp3` (o simplemente colócalo en la misma carpeta que `index.html`).
+
+Si quieres que añada automáticamente una versión `.ogg` o incorpore la canción en el ZIP, dime y lo hago.

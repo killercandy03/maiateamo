@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Maia 💘</title>
+<style>
+:root{--bg1:#ffe6f0;--bg2:#fff;--accent:#d63384}
+*{box-sizing:border-box}
+html,body{height:100%}
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, var(--bg1), var(--bg2));
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    text-align: center;
+    color: #222;
+}
+h1 {
+    position: absolute;
+    left: 50%;
+    top: 18%;
+    transform: translateX(-50%);
+    max-width: 90vw;
+    font-size: clamp(28px, 4.5vw, 48px);
+    color: var(--accent);
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.18);
+    animation: aparecer 1.2s ease-in-out both;
+    margin: 0;
+}
+.letra {
+    position: absolute;
+    left: 50%;
+    bottom: 14%;
+    transform: translateX(-50%);
+    width: min(720px, 92%);
+    font-size: clamp(16px, 2.2vw, 26px);
+    color: #444;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+    background: transparent;
+    padding: 12px 18px;
+    border-radius: 10px;
+    line-height: 1.4;
+}
+.elemento {
+    position: absolute;
+    bottom: -120px;
+    font-size: 40px;
+    animation: flotar linear infinite;
+    pointer-events: none;
+    animation-name: flotar;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+}
+.elemento svg{display:block; width:100%; height:100%}
+@media (prefers-reduced-motion: reduce) {
+    .elemento, h1 { animation: none !important; }
+    .letra { transition: none !important; }
+}
+h1, .letra { position: relative; z-index: 1 }
+#playButton{
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(214,51,132,0.18);
+}
+#playButton:focus{outline:3px solid rgba(214,51,132,0.25)}
+@keyframes flotar {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+@keyframes aparecer {
+    from { opacity: 0; transform: translateX(-50%) scale(0.96); }
+    to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .elemento, h1 { animation: none !important; }
+    .letra { transition: none !important; }
+}
+/* Make floating elements accessible-only decorative */
+.elemento[aria-hidden="true"]{user-select:none}
+
+.elemento.heart{display:flex;align-items:center;justify-content:center;font-family: system-ui, -apple-system, 'Segoe UI Emoji', 'Noto Color Emoji', 'Apple Color Emoji'; line-height:1}
+@keyframes caer {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(120vh) rotate(180deg); opacity: 0; }
+}
+.elemento.fall{ animation-name: caer; animation-timing-function: linear; animation-iteration-count: 1; }
+
+/* Rain button (centered) */
+#rainButton{ position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #ff6fa1; color: white; border: none; padding: 12px 18px; border-radius: 999px; font-size: 16px; cursor: pointer; box-shadow: 0 6px 18px rgba(214,51,132,0.12); z-index: 5 }
+
+/* Rain message overlay (centered) */
+#rainMessage{ display:none; position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); max-width: 78vw; background: rgba(255,255,255,0.98); color:#222; padding:20px 26px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.12); font-size: clamp(16px,2vw,20px); text-align:center; z-index:9999 }
+/* Question / response UI inside the message */
+.qa-container{ margin-top:12px; display:flex; flex-direction:column; align-items:center; gap:10px }
+.qa-buttons{ display:flex; gap:10px; justify-content:center }
+.qa-btn{ background: var(--accent); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 15px; cursor: pointer }
+.qa-btn:focus{ outline: 3px solid rgba(214,51,132,0.18) }
+.no-fugitive{ position: absolute; z-index: 10000; background: white; color: var(--accent); border: 2px solid var(--accent); padding: 8px 12px; border-radius: 8px; cursor: pointer; box-shadow: 0 8px 20px rgba(214,51,132,0.06) }
+</style>
+</head>
+<body>
+
+<h1 role="heading" aria-level="1">Te amo Maia, sos el amor de mi vida 💘💘💘</h1>
+
+<div class="letra" id="letra">Para Maia — gracias por estar en mi vida. 💖</div>
+
+<button id="rainButton" aria-pressed="false">Toca acá</button>
+
+<div id="rainMessage" aria-live="polite" style="display:none"></div>
+
+<script>
+(function(){
+    const letra = document.getElementById('letra');
+
+    // Reveal lyrics after a short delay
+    setTimeout(() => { letra.style.opacity = 1; }, 800);
+
+    // Create decorative floating elements
+    function crearElemento(){
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const elemento = document.createElement('div');
+        elemento.className = 'elemento';
+        elemento.setAttribute('aria-hidden','true');
+        const opciones = ['🌸','💘'];
+        elemento.textContent = opciones[Math.floor(Math.random()*opciones.length)];
+        elemento.style.left = Math.random() * 100 + 'vw';
+        const dur = 6 + Math.random()*6;
+        elemento.style.animationDuration = dur + 's';
+        elemento.style.fontSize = (30 + Math.random()*30) + 'px';
+        document.body.appendChild(elemento);
+        setTimeout(()=> elemento.remove(), dur*1000 + 300);
+    }
+
+    const floatInterval = setInterval(crearElemento, 420);
+
+    // Rain feature: create a burst of heart emojis falling + show a thank-you message
+    const rainBtn = document.getElementById('rainButton');
+    const rainMessage = document.getElementById('rainMessage');
+    const heartEmojis = ['💘','❤️','💖','💞','💓','💗','💕','💝'];
+
+    function createRainEmoji(ch){
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const el = document.createElement('div');
+        el.className = 'elemento fall heart';
+        el.setAttribute('aria-hidden','true');
+        el.textContent = ch || heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+        const left = 5 + Math.random() * 90;
+        el.style.left = left + 'vw';
+        // start from slightly above the viewport
+        el.style.top = (-10 - Math.random()*10) + 'vh';
+        el.style.bottom = 'auto';
+        const size = 20 + Math.random()*44;
+        el.style.fontSize = size + 'px';
+        const dur = 2 + Math.random()*3; // 2s - 5s
+        el.style.animationDuration = dur + 's';
+        document.body.appendChild(el);
+        setTimeout(()=> el.remove(), dur*1000 + 500);
+    }
+
+    function startRain(count=80, totalDuration=3000){
+        // spread creations over totalDuration
+        for(let i=0;i<count;i++){
+            const t = Math.random()*totalDuration;
+            setTimeout(()=> createRainEmoji(), t);
+        }
+    }
+
+    function showRainMessage(){
+        const msg = 'Gracias por aparecer en mi vida, sos la chica que siempre soñé y te elegiría hoy, mañana y siempre. Te amo tanto y ni con todas las palabras del mundo podría expresar todo lo que siento por vos';
+        rainMessage.textContent = msg;
+        rainMessage.style.display = 'block';
+
+        // Create the question and buttons under the message
+        const qa = document.createElement('div');
+        qa.className = 'qa-container';
+
+        const pregunta = document.createElement('div');
+        pregunta.textContent = 'vos me amas?';
+        pregunta.style.fontWeight = '600';
+        qa.appendChild(pregunta);
+
+        const btnWrap = document.createElement('div');
+        btnWrap.className = 'qa-buttons';
+
+        const yesBtn = document.createElement('button');
+        yesBtn.className = 'qa-btn';
+        yesBtn.textContent = 'si';
+
+        const noBtn = document.createElement('button');
+        noBtn.className = 'qa-btn';
+        noBtn.textContent = 'no';
+
+        btnWrap.appendChild(yesBtn);
+        btnWrap.appendChild(noBtn);
+        qa.appendChild(btnWrap);
+
+        rainMessage.appendChild(qa);
+
+        // Spawn a movable 'no' button at a random spot on the page
+        function spawnNoButton(){
+            const b = document.createElement('button');
+            b.className = 'no-fugitive';
+            b.textContent = 'no';
+            // random position within viewport bounds
+            const left = 5 + Math.random() * 80;
+            const top = 5 + Math.random() * 80;
+            b.style.left = left + 'vw';
+            b.style.top = top + 'vh';
+            document.body.appendChild(b);
+            b.addEventListener('click', ()=>{
+                // remove this one and spawn another elsewhere
+                b.remove();
+                spawnNoButton();
+            });
+        }
+
+        yesBtn.addEventListener('click', ()=>{
+            // Remove question/buttons and show the loving reply
+            qa.remove();
+            // remove any spawned 'no' fugitive buttons that might be on the page
+            document.querySelectorAll('.no-fugitive').forEach(b => b.remove());
+            const reply = document.createElement('div');
+            reply.textContent = 'te amo más mi bebé🥺';
+            reply.style.fontWeight = '700';
+            reply.style.marginTop = '12px';
+            rainMessage.appendChild(reply);
+        });
+
+        noBtn.addEventListener('click', ()=>{
+            // Keep the question and the 'si' button; remove only this local 'no' button
+            noBtn.remove();
+            spawnNoButton();
+        });
+    }
+
+    if(rainBtn){
+        rainBtn.addEventListener('click', ()=>{
+            startRain(80,3000);
+            showRainMessage();
+            rainBtn.style.display = 'none';
+        });
+    }
+
+    // (audio controls removed)
+
+    // Clean up if page is unloaded
+    window.addEventListener('beforeunload', ()=>{
+        clearInterval(floatInterval);
+    });
+
+})();
+</script>
+
+</body>
+</html>
